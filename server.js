@@ -165,7 +165,7 @@ const routes = {
   },
 };
 
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname.startsWith('/api/')) {
     const handler = routes[`${req.method} ${url.pathname}`];
@@ -183,6 +183,11 @@ const server = http.createServer(async (req, res) => {
   if (!file.startsWith(PUBLIC) || !fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
-});
+}
 
-server.listen(PORT, () => console.log(`ЕмханаOnline: http://localhost:${PORT}`));
+module.exports = handler;
+
+// Жергілікті іске қосу: node server.js
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => console.log(`ЕмханаOnline: http://localhost:${PORT}`));
+}

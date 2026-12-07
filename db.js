@@ -2,7 +2,8 @@
 const { DatabaseSync } = require('node:sqlite');
 const crypto = require('node:crypto');
 
-const db = new DatabaseSync(process.env.DB_FILE || __dirname + '/emkhana.db');
+// Vercel-де тек /tmp каталогына жазуға болады
+const db = new DatabaseSync(process.env.DB_FILE || (process.env.VERCEL ? '/tmp/emkhana.db' : __dirname + '/emkhana.db'));
 db.exec('PRAGMA foreign_keys = ON');
 
 db.exec(`

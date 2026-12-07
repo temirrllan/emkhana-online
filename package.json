@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "description": "Емханадағы дәрігерге онлайн жазылу жүйесі",
   "main": "server.js",
-  "engines": { "node": ">=24" },
+  "engines": { "node": "24.x" },
   "scripts": { "start": "node server.js" }
 }
